@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collected specimens</title>
-<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a hand-engraved-looking specimen drawing with hatched shading — a medusa, radiolarian, moth, ammonite, seed head, kelp frond, diatom or sea anemone — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster or an antique entomology chart.">
+<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, moth, ammonite, seed head, kelp frond, diatom or sea anemone — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster or an antique entomology chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -41,7 +41,9 @@ button:focus-visible,a:focus-visible{outline:2px dashed var(--rule);outline-offs
 .fig:focus-visible{outline-color:var(--chalk)}
 .fig.dim{opacity:.16}
 svg{fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round}
-svg .d{fill:currentColor;stroke:none}
+svg .d,svg .t{fill:currentColor;stroke:none}
+svg .k{fill:var(--plate)}
+svg .ks{stroke:var(--plate)}
 .cap{text-align:center;line-height:1.25;margin-top:2px}
 .cap b{display:block;font:400 clamp(15px,1.8vw,19px) "IM Fell English",Georgia,serif}
 .cap i{font:italic 14px "IM Fell English",Georgia,serif;opacity:.7}
@@ -66,7 +68,7 @@ footer{margin-top:clamp(28px,5vw,56px);padding-top:14px;border-top:1px solid var
 @media(max-width:780px){.page{grid-template-columns:minmax(0,1fr)}.spec{max-width:420px;margin-inline:auto!important}}
 .spec{margin:0;color:var(--ink)}
 .spec svg,.spec img{width:100%;display:block}
-.spec svg{stroke-width:.6;aspect-ratio:1}
+.spec svg{aspect-ratio:1;background:var(--plate);color:var(--chalk);padding:5%;border:3px double var(--ink)}
 .spec figcaption{text-align:center;font:italic 16px "IM Fell English",Georgia,serif;color:var(--mute);margin-top:6px}
 .notes{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:22px 0 0;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:16px}
 .notes dt{font:italic 15px "IM Fell English",Georgia,serif;color:var(--mute)}
@@ -243,114 +245,168 @@ let sd=1;
 const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const f=n=>n.toFixed(1),C=Math.cos,S=Math.sin,PI=Math.PI;
 const L=(a,b,c,d,w)=>{const l=Math.hypot(c-a,d-b)||1,k=(R()-.5)*Math.min(1.6,l*.06);return`<path d="M${f(a)} ${f(b)}Q${f((a+c)/2-(d-b)/l*k)} ${f((b+d)/2+(c-a)/l*k)} ${f(c)} ${f(d)}"${w?` stroke-width="${w}"`:''}/>`};
-/* engraved shading: hatch lines clipped to a shape, fading in toward the shadow side (light from upper left) */
-let hn=0;
-const hatch=(shape,ang,gap,x1,y1,x2,y2,cross)=>{const n=hn++;let ls='';
-  for(const[an,gp,o]of cross?[[ang,gap,.4],[ang+1.15,gap*1.25,.7]]:[[ang,gap,.4]]){const c=C(an),s=S(an);let g='';
-    for(let t=-110;t<110;t+=gp*(.8+R()*.4)){const ox=100-s*t,oy=100+c*t;g+=L(ox-c*110,oy-s*110,ox+c*110,oy+s*110,.34)}
-    ls+=`<linearGradient id="§g${n}${o*10}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="${o}" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="§m${n}${o*10}"><rect x="-20" y="-20" width="240" height="240" fill="url(#§g${n}${o*10})"/></mask><g mask="url(#§m${n}${o*10})">${g}</g>`}
-  return`<clipPath id="§c${n}">${shape}</clipPath><g clip-path="url(#§c${n})">${ls}</g>`};
 const jit=(d,a)=>d.replace(/-?\d*\.?\d+/g,n=>f(+n+(R()-.5)*a));
 /* post-process: a faint second pen pass on heavy outlines, then a little wobble everywhere */
-const hand=s=>s.replace(/<path d="([^"]*)" stroke-width="([\d.]+)"\/>/g,(m,d,w)=>+w>=.9?m+`<path d="${jit(d,1.1)}" stroke-width="${f(w*.45)}" opacity=".55"/>`:m).replace(/ d="([^"]*)"/g,(m,d)=>` d="${jit(d,.5)}"`);
+const hand=s=>s.replace(/<path d="([^"]*)" stroke-width="([\d.]+)"\/>/g,(m,d,w)=>+w>=.9?m+`<path d="${jit(d,1.1)}" stroke-width="${f(w*.45)}" opacity=".55"/>`:m).replace(/ d="([^"]*)"/g,(m,d)=>` d="${jit(d,.4)}"`);
 const dot=(x,y,r=.8)=>`<circle class="d" cx="${f(x)}" cy="${f(y)}" r="${r}"/>`;
-const stip=(n,test,b)=>{let s='',i=0;for(let k=0;k<n*30&&i<n;k++){const x=b[0]+R()*b[2],y=b[1]+R()*b[3];if(test(x,y)){s+=dot(x,y,(.35+R()*.4).toFixed(2));i++}}return s};
+const stip=(n,test,b)=>{let s='',i=0;for(let k=0;k<n*30&&i<n;k++){const x=b[0]+R()*b[2],y=b[1]+R()*b[3];if(test(x,y)){s+=dot(x,y,(.3+R()*.35).toFixed(2));i++}}return s};
 const poly=(pts)=>pts.map((p,i)=>(i?'L':'M')+f(p[0])+' '+f(p[1])).join('');
+
+/* ---- lithograph toolkit: light falls from the upper left ---- */
+// smooth curve through points (Catmull-Rom)
+const sm=(p,cl)=>{const n=p.length,g=i=>p[cl?(i+n)%n:Math.max(0,Math.min(n-1,i))];let d=`M${f(p[0][0])} ${f(p[0][1])}`;
+  for(let i=0;i<(cl?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${f(b[0]+(c[0]-a[0])/6)} ${f(b[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-b[0])/6)} ${f(c[1]-(e[1]-b[1])/6)} ${f(c[0])} ${f(c[1])}`}
+  return d+(cl?'Z':'')};
+// points along a cubic
+const bz=(a,b,c,e,n=16)=>{const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u**3*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t**3*e[0],u**3*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t**3*e[1]])}return o};
+// tapered brush stroke: solid ink, or filled with a gradient
+const tp=(p,w0,w1,fill)=>{const n=p.length,A=[],B=[];
+  for(let i=0;i<n;i++){const q=p[Math.min(n-1,i+1)],o=p[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],m=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(n-1))/2;
+    A.push([p[i][0]-dy/m*w,p[i][1]+dx/m*w]);B.push([p[i][0]+dy/m*w,p[i][1]-dx/m*w])}
+  const d=sm(A.concat(B.reverse()),true);return fill?`<path d="${d}" fill="${fill}" stroke-width=".4"/>`:`<path class="t" d="${d}"/>`};
+// irregular rounded blob
+const blob=(cx,cy,rx,ry,rot=0,wob=.15,n=9)=>{const p=[];for(let i=0;i<n;i++){const a=i/n*2*PI,k=1+(R()-.5)*wob,x=C(a)*rx*k,y=S(a)*ry*k;p.push([cx+x*C(rot)-y*S(rot),cy+x*S(rot)+y*C(rot)])}return sm(p,true)};
+const V='url(#§v)',W='url(#§w)',SH='url(#§s)',ST='url(#§l)';
+// honeycomb cells, foreshortened toward the rim of a sphere (or flat)
+const cells=(cx,cy,r,sz,test)=>{let s='';const h=sz*.87;
+  for(let j=0,y=-r;y<=r;y+=h,j++)for(let x=-r+(j%2?sz/2:0);x<=r;x+=sz){
+    const d=Math.hypot(x,y)/r;if(test?!test(cx+x,cy+y):d>.94)continue;
+    const k=test?1:Math.sqrt(1-d*d),px=cx+x+(R()-.5)*sz*.22,py=cy+y+(R()-.5)*sz*.22,rr=sz*.4*(.8+R()*.25);
+    s+=`<path class="k" d="${blob(px,py,rr*(test?1:.3+.7*k),rr*(test?1.2:1),Math.atan2(y,x),.3,7)}" stroke-width=".32"/>`}
+  return s};
+const sphere=(cx,cy,r,sz)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${V}"/>`+cells(cx,cy,r,sz)+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${SH}" stroke-width="1"/>`+
+  `<path class="t" d="${blob(cx-r*.42,cy-r*.48,r*.22,r*.09,-.7,.1,8)}" opacity=".6"/>`;
+const defs=`<defs><radialGradient id="§v" cx=".36" cy=".3" r=".85"><stop offset="0" style="stop-color:currentColor" stop-opacity=".95"/><stop offset=".55" style="stop-color:currentColor" stop-opacity=".42"/><stop offset="1" style="stop-color:currentColor" stop-opacity=".07"/></radialGradient>
+<radialGradient id="§w" cx=".36" cy=".3" r=".85"><stop offset="0" style="stop-color:currentColor" stop-opacity=".5"/><stop offset=".6" style="stop-color:currentColor" stop-opacity=".16"/><stop offset="1" style="stop-color:currentColor" stop-opacity=".03"/></radialGradient>
+<radialGradient id="§s" cx=".34" cy=".28" r=".9"><stop offset=".35" style="stop-color:var(--plate)" stop-opacity="0"/><stop offset=".75" style="stop-color:var(--plate)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--plate)" stop-opacity=".85"/></radialGradient>
+<linearGradient id="§l"><stop offset="0" style="stop-color:currentColor" stop-opacity=".25"/><stop offset=".3" style="stop-color:currentColor" stop-opacity=".95"/><stop offset=".65" style="stop-color:currentColor" stop-opacity=".35"/><stop offset="1" style="stop-color:currentColor" stop-opacity=".08"/></linearGradient></defs>`;
 
 const D={
 radi(o){
-  let s=hatch('<circle cx="100" cy="100" r="24"/>',.8,1.5,80,80,122,122,1)+'<circle cx="100" cy="100" r="24"/><circle cx="100" cy="100" r="28"/>'+stip(170,(x,y)=>(x-100)**2+(y-100)**2<21*21,[78,78,44,44]);
-  const n=o.n||12;
-  const br=(x,y,a,l,d)=>{if(!d)return'';let t='';for(const k of[-1,1]){const b=a+k*(.42+R()*.25),x2=x+C(b)*l,y2=y+S(b)*l;t+=L(x,y,x2,y2)+br(x2,y2,b,l*.66,d-1);if(d==1)t+=dot(x2,y2,1)}return t};
-  for(let i=0;i<n;i++){
-    const a=i/n*2*PI-PI/2,r2=o.star?52:52,x2=100+C(a)*r2,y2=100+S(a)*r2;
-    s+=L(100+C(a)*28,100+S(a)*28,x2,y2,1);
-    if(o.star){
-      let p=[];for(let k=0;k<12;k++){const rr=k%2?5:15,b=a+k/12*2*PI;p.push([x2+C(b)*rr,y2+S(b)*rr])}
-      s+=`<path d="${poly(p)}Z"/>`+`<circle cx="${f(x2)}" cy="${f(y2)}" r="4"/>`+stip(14,(x,y)=>(x-x2)**2+(y-y2)**2<12,[x2-4,y2-4,8,8]);
-      const m=a+PI/n;s+=L(100+C(m)*28,100+S(m)*28,100+C(m)*70,100+S(m)*70,.4)+dot(100+C(m)*72,100+S(m)*72,1.4);
-    } else s+=br(x2,y2,a,13,4);
+  const n=o.n||12;let s='';
+  if(o.star){
+    s+=`<circle cx="100" cy="100" r="44" stroke-width=".4"/>`;
+    for(let i=0;i<72;i++){const a=i/72*2*PI;s+=`<circle cx="${f(100+C(a)*40)}" cy="${f(100+S(a)*40)}" r="${i%2?.9:1.5}" fill="${V}" stroke-width=".3"/>`}
   }
-  if(o.star)s+='<circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="44" stroke-dasharray="1.5 2.5"/>';
-  for(let i=0;i<n*3;i++){const a=(i+.5)/(n*3)*2*PI;s+=L(100+C(a)*28,100+S(a)*28,100+C(a)*35,100+S(a)*35,.4)}
-  return s},
+  for(let i=0;i<n;i++){
+    const a=i/n*2*PI-PI/2,re=o.star?54:50,x2=100+C(a)*re,y2=100+S(a)*re;
+    s+=tp(bz([100+C(a)*26,100+S(a)*26],[100+C(a)*35,100+S(a)*35],[100+C(a+.03)*45,100+S(a+.03)*45],[x2,y2],8),o.star?3.2:2.4,o.star?1.6:1);
+    if(o.star){
+      const p=[];for(let k=0;k<12;k++){const rr=k%2?5:15,b=a+k/12*2*PI;p.push([x2+C(b)*rr,y2+S(b)*rr])}
+      s+=`<path d="${poly(p)}Z" fill="${V}" stroke-width=".7"/>`+sphere(+f(x2),+f(y2),4.5,1.6);
+      const m=a+PI/n;s+=tp(bz([100+C(m)*44,100+S(m)*44],[100+C(m)*55,100+S(m)*55],[100+C(m)*62,100+S(m)*62],[100+C(m)*70,100+S(m)*70],6),1.4,.3)+`<circle cx="${f(100+C(m)*72)}" cy="${f(100+S(m)*72)}" r="2.2" fill="${V}" stroke-width=".4"/>`;
+    }else{
+      const br=(x,y,a,l,d,w)=>{if(!d)return'';let t='';for(const k of[-1,1]){const b=a+k*(.42+R()*.25),x3=x+C(b)*l,y3=y+S(b)*l;
+        t+=tp([[x,y],[x+C(b-k*.15)*l*.5,y+S(b-k*.15)*l*.5],[x3,y3]],w,w*.65)+br(x3,y3,b,l*.66,d-1,w*.65);if(d==1)t+=`<circle cx="${f(x3)}" cy="${f(y3)}" r="1.5" fill="${V}" stroke-width=".3"/>`}return t};
+      s+=br(x2,y2,a,13,4,1.3);
+    }
+  }
+  for(let i=0;i<n*3;i++){const a=(i+.5)/(n*3)*2*PI;s+=tp([[100+C(a)*26,100+S(a)*26],[100+C(a)*31,100+S(a)*31],[100+C(a)*36,100+S(a)*36]],.9,.1)}
+  return s+sphere(100,100,27,3.6)},
 
 medusa(){
   let p='M40 90C40 26 160 26 160 90';
   for(let i=12;i>0;i--){const x=40+i*10;p+=`Q${x-5} 99 ${x-10} 90`}
-  let s=hatch('<path d="M40 90C40 26 160 26 160 90Z"/>',-.55,1.7,62,36,160,96,1)+`<path d="${p}" stroke-width="1"/><path d="M54 88C54 46 146 46 146 88"/>`;
-  for(let i=1;i<12;i++){const x=40+i*10;s+=`<path d="M100 36Q${f(100+(x-100)*.92)} 52 ${x} 90" stroke-width=".45"/>`}
-  s+=stip(160,(x,y)=>((x-100)/58)**2+((y-90)/58)**2<1&&y<86,[42,32,116,56]);
-  for(let i=0;i<=12;i++){const x0=40+i*10,len=70+R()*32,amp=2+R()*5,ph=R()*6,dr=(x0-100)*.3;const pts=[];for(let t=0;t<=24;t++)pts.push([x0+dr*t/24+S(ph+t*.65)*amp*t/24,93+t/24*len]);s+=`<path d="${poly(pts)}" stroke-width=".4"/>`}
-  for(const x0 of[86,95,105,114]){const pts=[];for(let t=0;t<=30;t++){const y=92+t*2.6,x=x0+S(t*.45+x0)*5*t/30;pts.push([x,y]);if(t%2)s+=L(x,y,x+(R()-.5)*9,y+2.5,.4)}s+=`<path d="${poly(pts)}" stroke-width="1.1"/>`}
+  let s='';
+  for(let i=0;i<=12;i++){const x0=40+i*10,len=72+R()*30,amp=2+R()*5,ph=R()*6,dr=(x0-100)*.3,pts=[];for(let t=0;t<=20;t++)pts.push([x0+dr*t/20+S(ph+t*.65)*amp*t/20,92+t/20*len]);s+=tp(pts,1.5,.15)}
+  s+=`<path d="${p}" fill="${W}" stroke-width="1.1"/><path d="M54 88C54 46 146 46 146 88" stroke-width=".4"/>`;
+  for(let i=1;i<12;i++){const x=40+i*10;s+=tp(bz([100,34],[100+(x-100)*.4,38],[100+(x-100)*.95,60],[x,90],10),.25,1.3)}
+  for(const[x,y,r]of[[78,72,.5],[92,64,.2],[108,64,-.2],[122,72,-.5]])s+=`<path d="${blob(x,y,6,12,r,.15)}" fill="${V}" stroke-width=".5"/>`+stip(18,(u,v)=>((u-x)/5)**2+((v-y)/10)**2<1,[x-5,y-10,10,20]);
+  s+=`<path d="${p}Z" fill="${SH}" stroke="none"/>`;
+  for(let i=0;i<=12;i++)s+=`<circle cx="${40+i*10}" cy="91" r="2" fill="${V}" stroke-width=".4"/>`;
+  for(const x0 of[86,95,105,114]){const pts=[];for(let t=0;t<=26;t++)pts.push([x0+S(t*.45+x0)*5*t/26,94+t*3]);
+    for(let t=2;t<26;t+=2){const[x,y]=pts[t],k=t%4?1:-1;s+=`<path d="${blob(x+k*3,y,3.2*(1-t/34),1.8,k*.5,.4,7)}" fill="${W}" stroke-width=".35"/>`}
+    s+=tp(pts,3.6,.8,V)}
   return s},
 
 moth(){
-  let w='<path d="M103 82C126 48 170 36 194 48C188 70 160 94 103 99Z" stroke-width="1"/><path d="M103 101C142 100 170 118 160 146C147 163 117 152 103 119Z" stroke-width="1"/>';
-  for(const[x,y]of[[146,50],[168,43],[188,52],[180,70],[158,86],[132,96]])w+=`<path d="M105 90Q${f((105+x)/2)} ${f((90+y)/2+7)} ${x} ${y}"/>`;
-  for(const[x,y]of[[142,104],[162,122],[157,145],[138,155],[117,143]])w+=`<path d="M105 106Q${f((105+x)/2)} ${f((106+y)/2-6)} ${x} ${y}"/>`;
-  w+='<circle cx="139" cy="127" r="9"/><circle cx="139" cy="127" r="5"/>'+dot(139,127,2);
-  w+='<path d="M150 62Q160 58 170 60" stroke-width=".4"/><circle cx="160" cy="68" r="3"/>';
-  for(let i=0;i<90;i++){const t=R(),u=1-t,x=u**3*194+3*u*u*t*188+3*u*t*t*160+t**3*103,y=u**3*48+3*u*u*t*70+3*u*t*t*94+t**3*99,j=R()*7;w+=dot(x-j*.6,y-j,(.3+R()*.35).toFixed(2))}
-  for(let i=0;i<60;i++){const t=R(),u=1-t,x=u**3*103+3*u*u*t*142+3*u*t*t*170+t**3*160,y=u**3*101+3*u*u*t*100+3*u*t*t*118+t**3*146,j=R()*6;w+=dot(x-j*.7,y+j*.2,(.3+R()*.35).toFixed(2))}
-  w=hatch('<path d="M103 82C126 48 170 36 194 48C188 70 160 94 103 99Z"/><path d="M103 101C142 100 170 118 160 146C147 163 117 152 103 119Z"/>',.35,1.6,190,50,104,100)+w;
-  let a='<path d="M98 70Q90 46 72 36"/>';for(let t=.15;t<.95;t+=.08){const u=1-t,x=u*u*98+2*u*t*90+t*t*72,y=u*u*70+2*u*t*46+t*t*36;a+=L(x,y,x-4*(1-t),y+2,.35)}
-  let s=`<g>${w}${a}</g><g transform="matrix(-1 0 0 1 200 0)">${w.replace(/§([cgm])/g,'§$1b')}${a}</g>`;
-  s+=hatch('<ellipse cx="100" cy="112" rx="5.5" ry="30"/><ellipse cx="100" cy="86" rx="7" ry="9"/>',.25,1.3,94,90,106,140,1)+'<ellipse cx="100" cy="112" rx="5.5" ry="30" stroke-width="1"/><ellipse cx="100" cy="86" rx="7" ry="9"/><circle cx="100" cy="72" r="5"/>';
-  for(let y=94;y<138;y+=6)s+=`<path d="M95.5 ${y}Q100 ${y+2} 104.5 ${y}" stroke-width=".4"/>`;
-  return s},
+  let w='<path d="M103 82C126 48 170 36 194 48C188 70 160 94 103 99Z" fill="'+W+'" stroke-width="1.1"/><path d="M103 101C142 100 170 118 160 146C147 163 117 152 103 119Z" fill="'+W+'" stroke-width="1.1"/>';
+  w+=`<path d="M146 46C176 38 192 52 176 74C166 84 150 92 136 95" class="ks" stroke-width="5" opacity=".55"/>`;
+  {const M=bz([146,46],[176,38],[192,52],[176,74],20);for(let t=1;t<20;t+=3){const[x,y]=M[t];w+=`<path d="${blob(x,y,1.8,1.1,R()*3,.3,6)}" class="t"/>`}}
+  for(const[x,y]of[[146,50],[168,43],[188,52],[180,70],[158,86],[132,96]])w+=tp(bz([105,90],[(105+x)/2,(90+y)/2+9],[(105+x)/2+12,(90+y)/2+2],[x,y],10),1.4,.35);
+  for(const[x,y]of[[142,104],[162,122],[157,145],[138,155],[117,143]])w+=tp(bz([105,106],[(105+x)/2,(106+y)/2-8],[(105+x)/2+6,(106+y)/2],[x,y],10),1.3,.35);
+  w+=`<circle cx="139" cy="127" r="10" class="k" stroke-width=".8"/><circle cx="139" cy="127" r="7.5" fill="${V}" stroke-width=".4"/><circle cx="139" cy="127" r="4" class="k" stroke-width=".4"/><circle cx="137.5" cy="125.5" r="1.4" class="t"/>`;
+  w+=`<circle cx="160" cy="66" r="4" fill="${V}" stroke-width=".5"/><circle cx="160" cy="66" r="1.6" class="k"/>`;
+  w+=stip(60,(x,y)=>y<x*.45+10&&y>50&&x>115&&x<185,[115,40,75,60]);
+  let a=tp(bz([98,70],[92,50],[84,42],[72,36],12),1.3,.4);for(let t=.15;t<.95;t+=.07){const u=1-t,x=u*u*98+2*u*t*90+t*t*72,y=u*u*70+2*u*t*46+t*t*36;a+=tp([[x,y],[x-2.5*(1-t),y+1.4],[x-5*(1-t),y+2.6]],.6,.05)}
+  let s=`<g>${w}${a}</g><g transform="matrix(-1 0 0 1 200 0)">${w}${a}</g>`;
+  for(let i=0;i<46;i++){const a2=R()*2*PI,r1=6+R()*2;s+=tp([[100+C(a2)*4,86+S(a2)*5],[100+C(a2)*r1,86+S(a2)*(r1+2)],[100+C(a2)*(r1+3),86+S(a2)*(r1+4)]],.7,.05)}
+  s+=`<ellipse cx="100" cy="86" rx="7" ry="9" fill="${V}" stroke-width=".7"/>`;
+  for(let i=7;i>=0;i--){const y=96+i*5.2,rx=5.6-i*.42;s+=`<ellipse cx="100" cy="${f(y)}" rx="${f(rx)}" ry="3.6" fill="${V}" stroke-width=".5"/>`}
+  return s+sphere(100,72,5,1.8)},
 
 ammo(){
   const a=7.8,b=.1255,r=t=>a*Math.exp(b*t),P=t=>[100+C(t)*r(t),100+S(t)*r(t)];
   const pts=[];for(let t=0;t<=6*PI;t+=.05)pts.push(P(t));
-  let s=`<g transform="rotate(35 100 100)">`+hatch(`<path d="${poly(pts)}Z"/>`,.3,1.7,40,40,160,170,1)+`<path d="${poly(pts)}" stroke-width="1"/>`;
-  for(let t=2*PI+.1;t<=6*PI;t+=.15){const[x1,y1]=P(t),[x2,y2]=P(t-2*PI),k=r(t)*.12;s+=`<path d="M${f(x1)} ${f(y1)}Q${f((x1+x2)/2+C(t+PI/2)*k)} ${f((y1+y2)/2+S(t+PI/2)*k)} ${f(x2)} ${f(y2)}" stroke-width=".5"/>`}
-  for(let i=0;i<180;i++){const t=2*PI+R()*4*PI,u=R(),[x1,y1]=P(t),[x2,y2]=P(t-2*PI);s+=dot(x1+(x2-x1)*u,y1+(y2-y1)*u,(.3+R()*.35).toFixed(2))}
+  let s=`<path d="${poly(pts)}Z" fill="${V}" stroke="none"/>`;
+  for(let t=2*PI+.1;t<=6*PI;t+=.15){const[x1,y1]=P(t),[x2,y2]=P(t-2*PI),k=r(t)*.12,mx=(x1+x2)/2+C(t+PI/2)*k,my=(y1+y2)/2+S(t+PI/2)*k,o=r(t)*.025;
+    s+=`<path class="ks" d="M${f(x1+C(t+PI/2)*o)} ${f(y1+S(t+PI/2)*o)}Q${f(mx+C(t+PI/2)*o*1.5)} ${f(my+S(t+PI/2)*o*1.5)} ${f(x2)} ${f(y2)}" stroke-width="${f(.5+r(t)*.022)}" opacity=".8"/>`;
+    s+=tp(bz([x1,y1],[mx,my],[mx,my],[x2,y2],8),.5+r(t)*.02,.3)}
   const[e1,e2]=P(6*PI),[g1,g2]=P(4*PI);
-  return s+L(e1,e2,g1,g2,1)+'</g>'},
+  s+=`<circle cx="100" cy="100" r="86" fill="${SH}" stroke="none"/>`;
+  s+=tp(pts,.4,1.8)+tp([[e1,e2],[(e1+g1)/2,(e2+g2)/2],[g1,g2]],1.8,1);
+  s+=`<circle cx="100" cy="100" r="6" class="k" stroke-width=".6"/>`;
+  return`<g transform="rotate(35 100 100)">${s}</g>`},
 
 seed(){
-  let s=hatch('<circle cx="100" cy="88" r="5"/>',.8,1,95,83,105,93,1)+'<path d="M100 196C93 160 109 128 100 93" stroke-width="1.1"/><path d="M101 196C98 170 105 150 101 122" stroke-width=".4"/><circle cx="100" cy="88" r="5"/>'+stip(14,(x,y)=>(x-100)**2+(y-88)**2<16,[95,83,10,10]);
-  const pap=(x,y,a)=>{let t='';for(let k=-3;k<=3;k++){const b=a+k*.22;t+=L(x,y,x+C(b)*11,y+S(b)*11,.4)}return t+dot(x,y,.9)};
-  const n=38;for(let i=0;i<n;i++){const a=PI/2+.5+i/(n-1)*(2*PI-1),r2=43+R()*7,x=100+C(a)*r2,y=88+S(a)*r2;s+=L(100+C(a)*6,88+S(a)*6,x,y,.5)+dot(100+C(a)*9,88+S(a)*9,1.1)+pap(x,y,a)}
-  for(const[x,y,a]of[[160,42,-.6],[178,22,-.9],[146,16,-1.15]])s+=L(x-C(a)*14,y-S(a)*14,x,y,.5)+dot(x-C(a)*14,y-S(a)*14,1.1)+pap(x,y,a);
-  return s},
+  let s='';
+  const stem=bz([100,190],[92,160],[110,128],[100,98],16);
+  s+=`<path d="M86 196C92 192 96 186 97 176L103 176C104 186 108 192 116 196Z" fill="${V}" stroke-width=".7"/>`;
+  for(const[x,y]of[[80,198],[90,199],[112,199],[122,197]])s+=tp([[100,195],[(100+x)/2,195+(R()*2)],[x,y]],1.4,.2);
+  s+=tp(stem,4.2,1.6,ST);
+  for(let i=2;i<15;i+=2){const[x,y]=stem[i];s+=L(x-1.4,y,x+1.2,y-1.5,.3)}
+  const tuft=(x,y,a)=>{let t='';for(let k=-3;k<=3;k++){const b=a+k*.2;t+=tp([[x,y],[x+C(b)*5,y+S(b)*5],[x+C(b)*10,y+S(b)*10]],.45,.02)}return t+`<circle cx="${f(x)}" cy="${f(y)}" r="1.1" fill="${V}" stroke-width=".25"/>`};
+  const n=40;for(let i=0;i<n;i++){const a=PI/2+.55+i/(n-1)*(2*PI-1.1),r2=40+R()*8,x=100+C(a)*r2,y=86+S(a)*r2;
+    s+=tp([[100+C(a)*13,86+S(a)*13],[100+C(a)*(r2*.6),86+S(a)*(r2*.6)],[x,y]],.9,.25)+tuft(x,y,a)}
+  for(const[x,y,a]of[[160,40,-.6],[178,22,-.9],[146,16,-1.15]])s+=tp([[x-C(a)*14,y-S(a)*14],[x-C(a)*7,y-S(a)*7],[x,y]],.8,.3)+`<circle cx="${f(x-C(a)*14)}" cy="${f(y-S(a)*14)}" r="1.4" fill="${V}" stroke-width=".3"/>`+tuft(x,y,a);
+  return s+sphere(100,86,14,2.7)},
 
 frond(){
   const q=t=>[(1-t)**2*100+2*(1-t)*t*62+t*t*114,(1-t)**2*196+2*(1-t)*t*110+t*t*10];
-  const pts=[];for(let t=0;t<=1.001;t+=.02)pts.push(q(t));
-  let s=`<path d="${poly(pts)}" stroke-width="1.2"/><path d="${poly(pts.map(([x,y])=>[x+1.3,y]))}" stroke-width=".35"/>`,side=1;
+  const pts=[];for(let t=0;t<=1.001;t+=.04)pts.push(q(t));
+  let s='',side=1;
   for(let t=.08;t<.96;t+=.052){
     const[x,y]=q(t),[x2,y2]=q(t+.01),m=Math.hypot(x2-x,y2-y),ux=(x2-x)/m,uy=(y2-y)/m,nx=-uy*side,ny=ux*side,l=52*(1-t)+9;
-    const ex=x+(nx*.85+ux*.5)*l,ey=y+(ny*.85+uy*.5)*l,ll=Math.hypot(ex-x,ey-y),px=-(ey-y)/ll,py=(ex-x)/ll,w=ll*.2,mx=(x+ex)/2,my=(y+ey)/2;
-    s+=`<path d="M${f(x)} ${f(y)}Q${f(mx+px*w*2)} ${f(my+py*w*2)} ${f(ex)} ${f(ey)}Q${f(mx-px*w*2)} ${f(my-py*w*2)} ${f(x)} ${f(y)}"/>`+L(x,y,ex,ey,.4);
-    for(let k=1;k<6;k++){const u=k/6,vx=x+(ex-x)*u,vy=y+(ey-y)*u,ww=w*Math.sin(u*PI)*1.7,dx=(ex-x)/ll*ww*.5;s+=L(vx,vy,vx+px*ww+dx,vy+py*ww+(ey-y)/ll*ww*.5,.3)+L(vx,vy,vx-px*ww+dx,vy-py*ww+(ey-y)/ll*ww*.5,.3)}
+    const ex=x+(nx*.85+ux*.5)*l,ey=y+(ny*.85+uy*.5)*l,ll=Math.hypot(ex-x,ey-y),px=-(ey-y)/ll,py=(ex-x)/ll,w=ll*.4,mx=(x+ex)/2,my=(y+ey)/2;
+    const A=[mx+px*w,my+py*w],B=[mx-px*w,my-py*w],dark=(px+py)>0?A:B;
+    s+=`<path d="M${f(x)} ${f(y)}Q${f(A[0])} ${f(A[1])} ${f(ex)} ${f(ey)}Q${f(B[0])} ${f(B[1])} ${f(x)} ${f(y)}" fill="${V}" stroke-width=".6"/>`;
+    s+=`<path class="k" d="M${f(x)} ${f(y)}Q${f(dark[0])} ${f(dark[1])} ${f(ex)} ${f(ey)}Z" opacity=".5" stroke="none"/>`;
+    for(let k=1;k<6;k++){const u=k/6,vx=x+(ex-x)*u,vy=y+(ey-y)*u,ww=w*.5*Math.sin(u*PI)*1.6,dx=(ex-x)/ll*ww*.5,dy=(ey-y)/ll*ww*.5;
+      s+=tp([[vx,vy],[vx+px*ww*.5+dx*.4,vy+py*ww*.5+dy*.4],[vx+px*ww+dx,vy+py*ww+dy]],.5,.05)+tp([[vx,vy],[vx-px*ww*.5+dx*.4,vy-py*ww*.5+dy*.4],[vx-px*ww+dx,vy-py*ww+dy]],.5,.05)}
+    s+=tp([[x,y],[mx,my],[ex,ey]],1.1,.15);
     side=-side}
-  s+='<path d="M100 196q-8 2-14 -1M100 196q8 3 15 0M100 196q-2 4 -8 6" stroke-width=".8"/>';
-  return s},
+  for(const[x,y]of[[84,198],[90,200],[110,200],[118,197]])s+=tp([[100,194],[(100+x)/2,196],[x,y]],1.6,.3);
+  return s+tp(pts,4.4,.6,ST)},
 
 diatom(){
-  let s='<g transform="rotate(-28 100 92)">'+hatch('<ellipse cx="100" cy="92" rx="84" ry="30"/>',.2,1.5,100,62,100,124)+'<ellipse cx="100" cy="92" rx="84" ry="30" stroke-width="1"/><ellipse cx="100" cy="92" rx="78" ry="25"/>';
-  for(let x=25;x<=175;x+=3.1){if(Math.abs(x-100)<6)continue;const h=25*Math.sqrt(Math.max(0,1-((x-100)/78)**2));if(h<2)continue;s+=L(x,92-h,x,89,.45)+L(x,95,x,92+h,.45)}
-  s+=L(26,92,94,92,.9)+L(106,92,174,92,.9)+'<circle cx="100" cy="92" r="4"/></g>';
-  s+=hatch('<circle cx="150" cy="160" r="27"/>',.8,1.5,128,138,174,184,1)+'<circle cx="150" cy="160" r="27" stroke-width="1"/><circle cx="150" cy="160" r="22"/><circle cx="150" cy="160" r="5"/>';
-  for(let i=0;i<44;i++){const a=i/44*2*PI;s+=L(150+C(a)*7,160+S(a)*7,150+C(a)*21,160+S(a)*21,.45)}
-  s+=hatch('<circle cx="40" cy="168" r="15"/>',.8,1.4,28,156,54,182)+'<circle cx="40" cy="168" r="15"/><circle cx="40" cy="168" r="12"/>'+stip(70,(x,y)=>(x-40)**2+(y-168)**2<130,[28,156,24,24]);
-  return s},
+  let s=`<g transform="rotate(-28 100 92)"><ellipse cx="100" cy="92" rx="84" ry="30" fill="${V}" stroke-width="1.1"/><ellipse cx="100" cy="92" rx="78" ry="25" stroke-width=".4"/>`;
+  for(let x=25;x<=175;x+=3.1){if(Math.abs(x-100)<7)continue;const h=24*Math.sqrt(Math.max(0,1-((x-100)/78)**2));
+    for(let y=4;y<h;y+=2.3){const k=.35+.4*(1-y/25);s+=`<circle class="k" cx="${f(x)}" cy="${f(92-y)}" r="${f(k)}"/><circle class="k" cx="${f(x)}" cy="${f(92+y)}" r="${f(k)}"/>`}}
+  s+=tp([[26,92],[60,91.5],[94,92]],.6,1.4)+tp([[106,92],[140,92.5],[174,92]],1.4,.6)+`<path d="${blob(100,92,5,7,0,.1)}" fill="${V}" stroke-width=".6"/><ellipse cx="100" cy="92" rx="84" ry="30" fill="${SH}" stroke="none"/></g>`;
+  s+=`<circle cx="150" cy="160" r="27" fill="${V}" stroke-width="1.1"/>`;
+  for(let i=0;i<40;i++){const a=i/40*2*PI;for(let r=8;r<22;r+=2.2)s+=`<circle class="k" cx="${f(150+C(a)*r)}" cy="${f(160+S(a)*r)}" r="${f(.35+r*.022)}"/>`}
+  for(let i=0;i<64;i++){const a=i/64*2*PI;s+=`<circle cx="${f(150+C(a)*24.5)}" cy="${f(160+S(a)*24.5)}" r=".8" fill="${V}" stroke-width=".2"/>`}
+  s+=`<circle cx="150" cy="160" r="5" fill="${V}" stroke-width=".6"/><circle cx="150" cy="160" r="27" fill="${SH}" stroke="none"/>`;
+  return s+sphere(40,168,14,2.6)},
 
 anem(){
-  let s=hatch('<path d="M76 194C80 166 70 146 70 124L130 124C120 146 120 166 124 194Z"/>',-1.25,1.6,72,130,130,186,1)+'<path d="M76 194C80 166 70 146 70 124M124 194C120 166 130 146 130 124M76 194Q100 200 124 194" stroke-width="1"/>';
-  for(let i=1;i<8;i++){const u=i/8;s+=`<path d="M${f(76+48*u)} ${f(194+Math.sin(u*PI)*4)}C${f(80+40*u)} 166 ${f(70+60*u)} 146 ${f(70+60*u)} 128" stroke-width=".4"/>`}
-  s+=stip(70,(x,y)=>Math.abs(x-100)<24,[74,132,52,60]);
-  const back=[],front=[],n=28;
-  for(let i=0;i<n;i++){const a=i/n*2*PI,sx=100+C(a)*28,sy=124+S(a)*6,dir=C(a)+(R()-.5)*.4,len=40+R()*48,ex=sx+dir*(22+R()*42),ey=sy-len;
-    const d=`<path d="M${f(sx)} ${f(sy)}C${f(sx+dir*4)} ${f(sy-len*.55)} ${f(ex-dir*16)} ${f(ey+10)} ${f(ex)} ${f(ey)}q${f(dir*6)} -3 ${f(dir*4)} 5" stroke-width="${S(a)>0?.9:.45}"/>`;
-    (S(a)>0?front:back).push(d)}
-  return back.join('')+'<ellipse cx="100" cy="124" rx="30" ry="7"/>'+s+front.join('')}
+  const hw=y=>30-(y-124)/70*6;
+  let s='';const back=[],front=[],n=26;
+  for(let i=0;i<n;i++){const a=i/n*2*PI,sx=100+C(a)*27,sy=124+S(a)*6,dir=C(a)+(R()-.5)*.4,len=40+R()*46,ex=sx+dir*(22+R()*40),ey=sy-len,fr=S(a)>0;
+    const p=bz([sx,sy],[sx+dir*4,sy-len*.55],[ex-dir*16,ey+10],[ex,ey],14);const ang=Math.atan2(ey-p[12][1],ex-p[12][0]);
+    for(let k=1;k<6;k++){const b=ang+k*.9*Math.sign(dir||1),rr=3.2-k*.45;p.push([p[p.length-1][0]+C(b)*rr,p[p.length-1][1]+S(b)*rr])}
+    (fr?front:back).push(fr?tp(p,3.4,.5,V):`<g opacity=".55">${tp(p,2.4,.4)}</g>`)}
+  s+=back.join('');
+  const col='M76 194C80 166 70 146 70 124L130 124C130 146 120 166 124 194Q100 200 76 194Z';
+  s+=`<path d="${col}" fill="${ST}" stroke-width="1"/>`;
+  s+=cells(100,160,40,4.2,(x,y)=>y>128&&y<192&&Math.abs(x-100)<hw(y)-3);
+  s+=`<path d="${col}" fill="${SH}" stroke="none"/><ellipse cx="100" cy="124" rx="30" ry="7" fill="${W}" stroke-width=".9"/>`;
+  s+=`<ellipse cx="100" cy="196" rx="34" ry="4" fill="${W}" stroke-width=".6"/>`;
+  return s+front.join('')}
 };
 
 const art={};for(const e of E){sd=e.seed||1;art[e.id]=hand((D[e.draw]||D.radi)(e.o||{}))}
-let uid=0;const draw=id=>{const p='u'+(uid++);return`<g filter="url(#ink)">${art[id].replace(/§/g,p)}</g>`};
+let uid=0;const draw=id=>{const p='u'+(uid++);return`${defs.replace(/§/g,p)}<g filter="url(#ink)">${art[id].replace(/§/g,p)}</g>`};
 
 /* ---------- render ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

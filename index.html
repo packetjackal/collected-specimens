@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collected specimens</title>
-<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, moth, ammonite, seed head, kelp frond, diatom or sea anemone — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster or an antique entomology chart.">
+<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, moth, ammonite, seed head, kelp frond, diatom, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster or an antique entomology chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -33,8 +33,8 @@ button:focus-visible,a:focus-visible{outline:2px dashed var(--rule);outline-offs
  background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 22px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 22px) bottom/100% 5px no-repeat,repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 22px) left/5px 100% no-repeat,repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 22px) right/5px 100% no-repeat}
 .plate{border:3px double var(--ink);color:var(--chalk);padding:clamp(10px,3vw,36px);
  background:radial-gradient(ellipse at center,transparent 45%,#0007),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .86 0 0 0 0 .72 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--plate)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2px,1.6vw,20px)}
-.fig{display:flex;flex-direction:column;align-items:center;text-decoration:none;padding:6px;transition:opacity .35s}
+.grid{--g:clamp(2px,1.6vw,20px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}
+.fig{width:calc((100% - 2*var(--g))/3);display:flex;flex-direction:column;align-items:center;text-decoration:none;padding:6px;transition:opacity .35s}
 .fig svg{width:100%;aspect-ratio:1;opacity:.85}
 .fig:hover svg,.fig:focus-visible svg{opacity:1}
 .fig:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -47,7 +47,7 @@ svg .ks{stroke:var(--plate)}
 .cap{text-align:center;line-height:1.25;margin-top:2px}
 .cap b{display:block;font:400 clamp(15px,1.8vw,19px) "IM Fell English",Georgia,serif}
 .cap i{font:italic 14px "IM Fell English",Georgia,serif;opacity:.7}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(5){grid-column:span 2}.fig:nth-child(5) svg{width:72%}}
+@media(max-width:640px){.fig{width:calc((100% - var(--g))/2)}.fig:nth-child(5){width:100%}.fig:nth-child(5) svg{width:72%}}
 
 /* index */
 .index{margin-top:clamp(28px,5vw,56px)}
@@ -236,7 +236,24 @@ Verse 2
 The operator’s long since gone,
 the poles lean in the dark,
 but every word I couldn’t say
-still travels like a spark.`}
+still travels like a spark.`},
+{id:"under-the-oak",kind:"prose",title:"Under the Oak",sp:"Boletus noctis",date:"Autumn 2025",draw:"mush",seed:31,text:`
+The mushrooms came up overnight, the way rumours do. By morning there were eleven of them in a ring around the old oak, pale as the undersides of plates, and my grandmother said not to touch them, and not to step inside the ring, and not to count them out loud.
+
+I counted them anyway, under my breath. Eleven. The next morning there were twelve, and one of them was standing a little apart from the others, as if it had arrived late and was waiting to be asked in.`},
+{id:"lantern",kind:"poem",title:"Lantern",sp:"Lanterna reticulata",date:"Winter 2025",draw:"lantern",seed:44,text:`
+Carry it the way you’d carry water:
+not too fast,
+not looking down.
+
+What it holds is not the flame
+but the dark around the flame,
+kept back a little,
+made into a room
+
+where two people can sit
+and say nothing
+and be seen.`}
 ];
 const KIND={poem:"a poem",prose:"prose",art:"a picture",song:"a song"};
 
@@ -268,11 +285,11 @@ const tp=(p,w0,w1,fill)=>{const n=p.length,A=[],B=[];
 const blob=(cx,cy,rx,ry,rot=0,wob=.15,n=9)=>{const p=[];for(let i=0;i<n;i++){const a=i/n*2*PI,k=1+(R()-.5)*wob,x=C(a)*rx*k,y=S(a)*ry*k;p.push([cx+x*C(rot)-y*S(rot),cy+x*S(rot)+y*C(rot)])}return sm(p,true)};
 const V='url(#§v)',W='url(#§w)',SH='url(#§s)',ST='url(#§l)';
 // honeycomb cells, foreshortened toward the rim of a sphere (or flat)
-const cells=(cx,cy,r,sz,test)=>{let s='';const h=sz*.87;
+const cells=(cx,cy,r,sz,test,wob=.3)=>{let s='';const h=sz*.87;
   for(let j=0,y=-r;y<=r;y+=h,j++)for(let x=-r+(j%2?sz/2:0);x<=r;x+=sz){
     const d=Math.hypot(x,y)/r;if(test?!test(cx+x,cy+y):d>.94)continue;
     const k=test?1:Math.sqrt(1-d*d),px=cx+x+(R()-.5)*sz*.22,py=cy+y+(R()-.5)*sz*.22,rr=sz*.4*(.8+R()*.25);
-    s+=`<path class="k" d="${blob(px,py,rr*(test?1:.3+.7*k),rr*(test?1.2:1),Math.atan2(y,x),.3,7)}" stroke-width=".32"/>`}
+    s+=`<path class="k" d="${blob(px,py,rr*(test?1:.3+.7*k),rr*(test?1.2:1),test?R()*3:Math.atan2(y,x),wob,7)}" stroke-width=".32"/>`}
   return s};
 const sphere=(cx,cy,r,sz)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${V}"/>`+cells(cx,cy,r,sz)+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${SH}" stroke-width="1"/>`+
   `<path class="t" d="${blob(cx-r*.42,cy-r*.48,r*.22,r*.09,-.7,.1,8)}" opacity=".6"/>`;
@@ -402,7 +419,45 @@ anem(){
   s+=cells(100,160,40,4.2,(x,y)=>y>128&&y<192&&Math.abs(x-100)<hw(y)-3);
   s+=`<path d="${col}" fill="${SH}" stroke="none"/><ellipse cx="100" cy="124" rx="30" ry="7" fill="${W}" stroke-width=".9"/>`;
   s+=`<ellipse cx="100" cy="196" rx="34" ry="4" fill="${W}" stroke-width=".6"/>`;
-  return s+front.join('')}
+  return s+front.join('')},
+
+mush(){
+  let s='';
+  for(const[x,y]of[[72,198],[84,200],[96,199],[108,200],[120,199],[130,197]])s+=tp([[100,190],[(100+x)/2,193+R()*3],[x,y]],1.8,.2);
+  const stem='M88 104C86 130 92 160 90 178C86 186 78 190 74 194Q100 199 126 194C122 190 114 186 110 178C108 160 114 130 112 104Z';
+  s+=`<path d="${stem}" fill="${ST}" stroke-width="1"/>`;
+  s+=cells(100,150,50,3.4,(x,y)=>y>110&&y<186&&Math.abs(x-100)<(y<178?10.5:14),.55);
+  for(let i=0;i<9;i++){const x=76+i*6;s+=tp(bz([x,195],[x+1,190],[100+(x-100)*.5,186],[100+(x-100)*.4,180],6),.8,.1)}
+  s+=`<path d="${stem}" fill="${SH}" stroke="none"/>`;
+  s+=`<path d="M87 116C84 124 92 128 100 127C108 128 116 124 113 116C108 120 92 120 87 116Z" fill="${W}" stroke-width=".7"/>`;
+  s+=`<ellipse cx="100" cy="101" rx="62" ry="8" class="k" stroke-width=".6"/>`;
+  for(let i=0;i<46;i++){const a=PI*(i/45),x=100+C(a)*60,y=101+S(a)*7;s+=L(x,y,100+C(a)*12,101+S(a)*2.5,.35)}
+  const cap='M38 98C34 38 166 38 162 98Q150 106 100 106Q50 106 38 98Z';
+  s+=`<path d="${cap}" fill="${V}" stroke-width="1.1"/>`;
+  s+=cells(100,74,64,5.2,(x,y)=>{const u=(x-100)/60,v=(y-98)/44;return u*u+v*v<.86&&y<100},.7);
+  s+=`<path d="${cap}" fill="${SH}" stroke="none"/><path class="t" d="${blob(72,58,10,3.4,-.45,.15,8)}" opacity=".5"/>`;
+  return s},
+
+lantern(){
+  let s='';
+  for(const[x,y]of[[78,198],[88,200],[112,200],[122,198]])s+=tp([[100,192],[(100+x)/2,195],[x,y]],1.6,.2);
+  s+=`<path d="M86 197C94 192 97 186 98 174L102 174C103 186 106 192 114 197Q100 200 86 197Z" fill="${V}" stroke-width=".7"/>`;
+  s+=tp(bz([100,178],[97,150],[103,130],[100,112],14),4.4,2.4,ST);
+  // netted globe, tilted toward the viewer
+  const cx=100,cy=60,r=42,tl=.38,P=(la,lo)=>{const x=C(la)*S(lo),y=S(la),z=C(la)*C(lo);return[cx+r*x,cy-r*(y*C(tl)-z*S(tl)),y*S(tl)+z*C(tl)]};
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${W}" stroke="none"/>`;
+  const la=[],lo=[];for(let i=-5;i<=5;i++)la.push(i*PI/12.5);for(let j=0;j<16;j++)lo.push(j/16*2*PI+.1);
+  for(let i=0;i<la.length-1;i++)for(let j=0;j<16;j++){const q=[P(la[i],lo[j]),P(la[i],lo[(j+1)%16]),P(la[i+1],lo[(j+1)%16]),P(la[i+1],lo[j])],z=(q[0][2]+q[2][2])/2;
+    if(z<.02)continue;const mx=q.reduce((a,b)=>a+b[0],0)/4,my=q.reduce((a,b)=>a+b[1],0)/4,k=.72;
+    s+=`<path class="k" d="${sm(q.map(([x,y])=>[mx+(x-mx)*k,my+(y-my)*k]),true)}" opacity="${f(.55+.4*z)}" stroke-width=".3"/>`}
+  for(let i=0;i<la.length;i++)for(let j=0;j<16;j++){const[x,y,z]=P(la[i],lo[j]);if(z>.02)s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.6+z*.9)}" fill="${V}" stroke-width=".2"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${SH}" stroke-width="1.1"/>`;
+  // fluted cup holding the globe
+  const cup='M99 114C74 106 60 96 58 82C76 92 124 92 142 82C140 96 126 106 101 114Z';
+  s+=`<path d="${cup}" fill="${ST}" stroke-width=".9"/>`;
+  for(let i=0;i<=16;i++){const u=i/16,x=58+84*u,y=82+S(u*PI)*8.5;s+=tp(bz([x,y],[x+(100-x)*.2,y+10],[100+(x-100)*.3,108],[100,114],8),.9,.2)}
+  s+=`<path d="${cup}" fill="${SH}" stroke="none"/><circle cx="100" cy="17" r="2.4" fill="${V}" stroke-width=".4"/>`;
+  return s}
 };
 
 const art={};for(const e of E){sd=e.seed||1;art[e.id]=hand((D[e.draw]||D.radi)(e.o||{}))}

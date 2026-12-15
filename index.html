@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collected specimens</title>
-<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, moth, ammonite, seed head, kelp frond, diatom, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster or an antique entomology chart.">
+<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cluster of egg-shaped sporangia, ammonite, seed head, kelp frond, diatom, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -153,7 +153,7 @@ I travelled back in time last night
 And learned an important lesson
 From the big bang:
 It hurts to become`},
-{id:"moth-psalm",kind:"poem",title:"Moth Psalm",sp:"Noctua psalmodica",date:"Summer 2025",draw:"moth",seed:7,text:`
+{id:"moth-psalm",kind:"poem",title:"Moth Psalm",sp:"Ovularia psalmodica",date:"Summer 2025",draw:"ova",seed:7,text:`
 Not to the flame, Lord,
 but to the porch light,
 the small electric one
@@ -434,6 +434,25 @@ lantern(){
   s+=`<path d="${cup}" fill="${ST}" stroke-width=".9"/>`;
   for(let i=0;i<=16;i++){const u=i/16,x=58+84*u,y=82+S(u*PI)*8.5;s+=tp(bz([x,y],[x+(100-x)*.2,y+10],[100+(x-100)*.3,108],[100,114],8),.9,.2)}
   s+=`<path d="${cup}" fill="${SH}" stroke="none"/><circle cx="100" cy="17" r="2.4" fill="${V}" stroke-width=".4"/>`;
+  return s},
+
+ova(){
+  // a cluster of egg-shaped sporangia on short stalks, rising from a star-shaped base
+  let s='';
+  const base=[];for(let i=0;i<14;i++){const a=i/14*2*PI,k=i%2?.45:1+R()*.25;base.push([100+C(a)*46*k,184+S(a)*9*k])}
+  for(let i=0;i<14;i+=2){const[x,y]=base[i];s+=tp([[x,y],[x+(x-100)*.12,y+2],[x+(x-100)*.22,y+3+R()*3]],1.2,.1)}
+  s+=`<path d="${sm(base,true)}" fill="${W}" stroke-width=".8"/>`;
+  s+=cells(100,184,46,3,(x,y)=>((x-100)/40)**2+((y-184)/7)**2<1,.4);
+  const egg=(cx,cy,rx,ry)=>{const p=[];for(let i=0;i<20;i++){const a=i/20*2*PI,v=S(a);p.push([cx+rx*C(a)*(1+.16*v)*(1+(R()-.5)*.04),cy+ry*v])}
+    const d=sm(p,true);let t='';
+    t+=tp(bz([cx,cy+ry-2],[cx,cy+ry+8],[100+(cx-100)*.5,176],[100+(cx-100)*.3,184],10),3.2,4.4,ST);
+    t+=`<path d="${d}" fill="${V}" stroke-width="1"/>`;
+    t+=cells(cx,cy,Math.max(rx,ry),2.7,(x,y)=>{const v=(y-cy)/ry,u=(x-cx)/(rx*(1+.16*v));return u*u+v*v<.8},.5);
+    t+=`<path d="${d}" fill="${SH}" stroke="none"/><path class="t" d="${blob(cx-rx*.38,cy-ry*.5,rx*.18,ry*.08,-1.1,.1,8)}" opacity=".55"/>`;
+    const cup=[];for(let i=0;i<=10;i++){const u=i/10,x=cx-rx*.55+rx*1.1*u;cup.push([x,cy+ry*.82+S(u*PI)*4+(i%2?1.4:0)])}
+    t+=`<path d="M${f(cx-rx*.55)} ${f(cy+ry*.8)}${cup.map(([x,y])=>`L${f(x)} ${f(y)}`).join('')}L${f(cx+rx*.2)} ${f(cy+ry+6)}L${f(cx-rx*.2)} ${f(cy+ry+6)}Z" fill="${ST}" stroke-width=".5"/>`;
+    return t};
+  s+=egg(76,92,17,30)+egg(124,90,17,30)+egg(100,64,20,36)+egg(68,128,15,25)+egg(132,130,15,25);
   return s}
 };
 

@@ -119,7 +119,7 @@ audio{width:100%;margin:0 0 20px}
 
 <footer>
   <span>Plate I of an ongoing collection</span>
-  <span>Figs. 1–6, 9 and 11 are originals; the other entries are samples written to fill the plate</span>
+  <span>Figs. 1–6, 8, 9 and 11 are originals; the other entries are samples written to fill the plate</span>
 </footer>
 </div>
 
@@ -131,6 +131,7 @@ audio{width:100%;margin:0 0 20px}
    Optional: image: "picture.jpg" (shown instead of the drawing, for artworks)
              page:  "scan.jpg"    (a photo of the handwritten original, shown under the text)
              after: "After … by …" (a dedication or source line under the title)
+             tags:  ["humour"]    (shown beside the kind, on the entry and in the index)
              audio: "song.mp3"   (adds a player, shown only where the file is present)
    Order = figure number. Figure 5 sits in the centre of the plate. */
 const E=[
@@ -184,16 +185,8 @@ Van kop na siel versit`},
 An ink study made over three afternoons from a strand of kelp washed up after a storm. I drew it while it was still wet, then again as it dried and curled, and laid the two drawings over each other.
 
 What interested me was the way the fronds kept their arrangement even as they collapsed — the plant remembering its shape after the water had gone.`},
-{id:"garden-notes",kind:"prose",title:"Notes Toward a Garden",sp:"Navicula horti",date:"Spring 2024",draw:"diatom",seed:4,text:`
-Begin with the soil you have, not the soil you want.
-
-Everything in the seed catalogue is in bloom at once. Nothing in the garden will be.
-
-The tomatoes will sulk until July. Let them.
-
-A weed is only a plant that arrived without an invitation. I was one, once, at a wedding.
-
-Water at dusk. Speak to nothing in particular. This is not gardening advice.`},
+{id:"on-partnership",kind:"prose",tags:["humour"],title:"On partnership",sp:"Navicula sociorum",draw:"diatom",seed:4,text:`
+We were not meant to live in offices and waste away between white walls. We were definitely meant to do crime instead.`},
 {id:"song-for-lian",kind:"song",title:"Song for Lian",after:"For Lian",sp:"Actinia sonans",date:"19 September 2026",note:"Classical instrumental, 2 min 48 s",audio:"audio/song-for-lian.mp3",draw:"anem",seed:15,text:``},
 {id:"under-the-oak",kind:"prose",title:"Under the Oak",sp:"Boletus noctis",date:"Autumn 2025",draw:"mush",seed:31,text:`
 The mushrooms came up overnight, the way rumours do. By morning there were eleven of them in a ring around the old oak, pale as the undersides of plates, and my grandmother said not to touch them, and not to step inside the ring, and not to count them out loud.
@@ -483,7 +476,7 @@ let uid=0;const draw=id=>{const p='u'+(uid++);return`${defs.replace(/§/g,p)}<g 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const grid=document.getElementById('grid'),idx=document.getElementById('idx'),pv=document.getElementById('pv'),ent=document.getElementById('ent'),filt=document.getElementById('filt');
 grid.innerHTML=E.map((e,i)=>`<a class="fig" href="#${esc(e.id)}" data-k="${e.kind}"><svg viewBox="0 0 200 200" aria-hidden="true">${draw(e.id)}</svg><span class="cap"><b${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</b><i>Fig. ${i+1}. ${esc(e.sp)}</i></span></a>`).join('');
-idx.innerHTML=E.map((e,i)=>`<li><a href="#${esc(e.id)}" data-k="${e.kind}"><span class="n">Fig. ${i+1}</span><span class="t">${esc(e.title)}</span><span class="lead"></span><span class="k">${KIND[e.kind]}</span></a></li>`).join('');
+idx.innerHTML=E.map((e,i)=>`<li><a href="#${esc(e.id)}" data-k="${e.kind}"><span class="n">Fig. ${i+1}</span><span class="t">${esc(e.title)}</span><span class="lead"></span><span class="k">${KIND[e.kind]}${(e.tags||[]).map(t=>', '+esc(t)).join('')}</span></a></li>`).join('');
 
 const body=e=>!e.text.trim()?'':e.text.trim().split(/\n\s*\n/).map(st=>{const ls=st.split('\n');let lab='';if(/^(verse|chorus|bridge|refrain|intro|outro|pre-chorus)\b/i.test(ls[0]))lab=`<span class="lbl">${esc(ls.shift())}</span>`;return`<p>${lab}${ls.map(esc).join(e.kind=='prose'||e.kind=='art'?' ':'<br>')}</p>`}).join('');
 
@@ -494,9 +487,9 @@ function show(i){
   <div class="page">
     <figure class="spec">${e.image?`<img src="${esc(e.image)}" alt="${esc(e.title)}">`:`<svg viewBox="0 0 200 200" role="img" aria-label="Engraved drawing of ${esc(e.sp)}">${draw(e.id)}</svg>`}
       <figcaption>Plate I, fig. ${i+1}. ${esc(e.sp)}</figcaption>
-      <dl class="notes"><dt>Kind</dt><dd>${KIND[e.kind]}</dd>${e.date?`<dt>Collected</dt><dd>${esc(e.date)}</dd>`:''}${e.note?`<dt>${e.kind=='song'?'Form':'Medium'}</dt><dd>${esc(e.note)}</dd>`:''}</dl>
+      <dl class="notes"><dt>Kind</dt><dd>${KIND[e.kind]}</dd>${e.tags?`<dt>Tags</dt><dd>${e.tags.map(esc).join(', ')}</dd>`:''}${e.date?`<dt>Collected</dt><dd>${esc(e.date)}</dd>`:''}${e.note?`<dt>${e.kind=='song'?'Form':'Medium'}</dt><dd>${esc(e.note)}</dd>`:''}</dl>
     </figure>
-    <div class="txt"><p class="kind">Fig. ${i+1} — ${KIND[e.kind]}</p><h1 id="et" tabindex="-1"${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</h1>${e.after?`<p class="after">${esc(e.after)}</p>`:''}
+    <div class="txt"><p class="kind">Fig. ${i+1} — ${KIND[e.kind]}${(e.tags||[]).map(t=>', '+esc(t)).join('')}</p><h1 id="et" tabindex="-1"${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</h1>${e.after?`<p class="after">${esc(e.after)}</p>`:''}
       ${e.audio?`<audio controls preload="metadata" hidden src="${esc(e.audio)}"></audio>`:''}
       <div class="body ${e.kind}"${e.lang?` lang="${esc(e.lang)}"`:''}>${body(e)}</div>${e.page?`<figure class="orig"><img src="${esc(e.page)}" alt="The handwritten notebook page of ${esc(e.title)}" loading="lazy"><figcaption>The original notebook page</figcaption></figure>`:''}</div>
   </div>

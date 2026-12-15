@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collected specimens</title>
-<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cicada, ammonite, seed head, kelp frond, diatom, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
+<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cicada, ammonite, seed head, kelp frond, diatom, a pair of leaning sporangia, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -185,7 +185,7 @@ Van kop na siel versit`},
 An ink study made over three afternoons from a strand of kelp washed up after a storm. I drew it while it was still wet, then again as it dried and curled, and laid the two drawings over each other.
 
 What interested me was the way the fronds kept their arrangement even as they collapsed — the plant remembering its shape after the water had gone.`},
-{id:"on-partnership",kind:"prose",tags:["humour"],title:"On Partnership",sp:"Navicula sociorum",draw:"diatom",seed:4,text:`
+{id:"on-partnership",kind:"prose",tags:["humour"],title:"On Partnership",sp:"Geminella conspirans",draw:"pair",seed:4,text:`
 We were not meant to live in offices and waste away between white walls. We were definitely meant to do crime instead.`},
 {id:"song-for-lian",kind:"song",title:"Song for Lian",after:"For Lian",sp:"Actinia sonans",date:"19 September 2026",note:"Classical instrumental, 2 min 48 s",audio:"audio/song-for-lian.mp3",draw:"anem",seed:15,text:``},
 {id:"under-the-oak",kind:"prose",title:"Under the Oak",sp:"Boletus noctis",date:"Autumn 2025",draw:"mush",seed:31,text:`
@@ -466,7 +466,29 @@ cicada(){
   s+=`<path class="k" d="${sm([[84,54],[100,49],[116,54],[114,60],[100,62],[86,60]],true)}" stroke="none"/><path d="${sm([[84,54],[100,49],[116,54],[114,60],[100,62],[86,60]],true)}" fill="${V}" stroke-width=".8"/>`;
   for(const[x,y]of[[97,54],[103,54],[100,51.5]])s+=`<circle cx="${x}" cy="${y}" r=".9" fill="${V}" stroke-width=".25"/>`;
   for(const k of[-1,1])s+=tp([[100+k*9,52],[100+k*12,48],[100+k*15,45]],.7,.1);
-  return s+'</g>'}
+  return s+'</g>'},
+
+pair(){
+  // two hooded sporangia on crooked stalks, leaning in to whisper
+  let w='';
+  w+=tp(bz([90,190],[44,160],[22,52],[63,30],20),6,1.8,ST);
+  w+=tp(bz([63,30],[77,24],[84,34],[84,46],8),1.8,1.4,ST);
+  const cx=82,cy=72,rx=15,ry=23,ro=-.32,P=(la,lo)=>{const x=C(la)*S(lo)*rx,y=-S(la)*ry;return[cx+x*C(ro)-y*S(ro),cy+x*S(ro)+y*C(ro),C(la)*C(lo)]};
+  const out=[];for(let i=0;i<24;i++){const a=i/24*2*PI;out.push([cx+C(a)*rx*C(ro)-S(a)*ry*S(ro),cy+C(a)*rx*S(ro)+S(a)*ry*C(ro)])}
+  const od=sm(out,true);
+  w+=`<path class="k" d="${od}" stroke="none"/><path d="${od}" fill="${V}" stroke-width="1"/>`;
+  const la=[],lo=[];for(let i=-4;i<=4;i++)la.push(i*PI/10);for(let j=0;j<14;j++)lo.push(j/14*2*PI+.12);
+  for(let i=0;i<la.length-1;i++)for(let j=0;j<14;j++){const q=[P(la[i],lo[j]),P(la[i],lo[(j+1)%14]),P(la[i+1],lo[(j+1)%14]),P(la[i+1],lo[j])],z=(q[0][2]+q[2][2])/2;
+    if(z<.05)continue;const mx=q.reduce((a,b)=>a+b[0],0)/4,my=q.reduce((a,b)=>a+b[1],0)/4,k=.66;
+    w+=`<path class="k" d="${sm(q.map(([x,y])=>[mx+(x-mx)*k,my+(y-my)*k]),true)}" opacity="${f(.5+.45*z)}" stroke-width=".28"/>`}
+  for(let j=0;j<14;j++){const pts=[];for(let i=-10;i<=10;i++){const p=P(i*PI/21,lo[j]);if(p[2]>0)pts.push([p[0],p[1]])}if(pts.length>2)w+=tp(pts,.5,.5)}
+  w+=`<path d="${od}" fill="${SH}" stroke="none"/><path class="t" d="${blob(cx-6,cy-12,3.5,1.4,-1.1,.1,8)}" opacity=".55"/>`;
+  w+=`<path d="${blob(83,48,5,3,-.3,.2,8)}" fill="${V}" stroke-width=".6"/>`;
+  let s=`<g>${w}</g><g transform="matrix(-1 0 0 1 200 0)">${w}</g>`;
+  const g=[];for(let i=0;i<16;i++){const a=i/16*2*PI,k=1+(R()-.5)*.35;g.push([100+C(a)*30*k,192+S(a)*6*k])}
+  for(let i=0;i<8;i++){const x=72+i*8;s+=tp([[x,194],[x+(x-100)*.1,197],[x+(x-100)*.18,200]],1.2,.1)}
+  s+=`<path d="${sm(g,true)}" fill="${W}" stroke-width=".7"/>`+cells(100,192,32,2.6,(x,y)=>((x-100)/27)**2+((y-192)/4.5)**2<1,.4);
+  return s}
 };
 
 const art={};for(const e of E){sd=e.seed||1;art[e.id]=hand((D[e.draw]||D.radi)(e.o||{}))}

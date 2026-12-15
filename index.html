@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collected specimens</title>
-<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cicada, ammonite, seed head, kelp frond, diatom, a pair of leaning sporangia, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
+<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cicada, ammonite, seed head, kelp frond, diatom, a pair of leaning sporangia, sea anemone, mushroom, netted lantern sporangium or scallop shell — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -198,7 +198,11 @@ You fill me with a unique happiness I didn't quite think I'd get to experience
 
 On a level that is both powerful and visceral and immediate, and at the same time sublimely profound and beautiful
 
-Like something that is part wildfire, part still water - it burns through me and leaves me luminous`}
+Like something that is part wildfire, part still water - it burns through me and leaves me luminous`},
+{id:"you-only-have-to-ask",kind:"prose",title:"You Only Have to Ask",sp:"Pecten devotus",draw:"shell",seed:12,text:`
+It's a rare gift, having something you love so much that you'd give it your last breath, and thank it for every one before it.
+
+Should you ever need my life, my love, it's already yours. You only have to ask.`}
 ];
 const KIND={poem:"a poem",prose:"prose",art:"a picture",song:"a song"};
 
@@ -489,6 +493,24 @@ pair(){
   const g=[];for(let i=0;i<16;i++){const a=i/16*2*PI,k=1+(R()-.5)*.35;g.push([100+C(a)*30*k,192+S(a)*6*k])}
   for(let i=0;i<8;i++){const x=72+i*8;s+=tp([[x,194],[x+(x-100)*.1,197],[x+(x-100)*.18,200]],1.2,.1)}
   s+=`<path d="${sm(g,true)}" fill="${W}" stroke-width=".7"/>`+cells(100,192,32,2.6,(x,y)=>((x-100)/27)**2+((y-192)/4.5)**2<1,.4);
+  return s},
+
+shell(){
+  // a scallop: round valve, ribs fanning from the hinge, growth lines, two ears
+  const H=[100,170],cx=100,cy=102,r0=64,n=21,th0=PI/2+.5,th1=PI*2.5-.5;let s='';
+  const E=t=>{const a=th0+(th1-th0)*t,r=r0+2.4*Math.abs(C(t*n*PI));return[cx+C(a)*r,cy+S(a)*r]};
+  const edge=[];for(let i=0;i<=n*8;i++)edge.push(E(i/(n*8)));
+  const fan=sm([H,...edge],true);
+  const ear=k=>`M${H[0]} ${H[1]-8}L${H[0]+k*26} ${H[1]-11}L${H[0]+k*29} ${H[1]+2}Q${H[0]+k*14} ${H[1]+5} ${H[0]} ${H[1]+3}Z`;
+  for(const k of[-1,1]){s+=`<path class="k" d="${ear(k)}" stroke="none"/><path d="${ear(k)}" fill="${V}" stroke-width=".8"/>`;for(let j=1;j<5;j++)s+=L(H[0]+k*j*5.5,H[1]-8-j*.6,H[0]+k*j*6.2,H[1]+3,.4)}
+  s+=`<path class="k" d="${fan}" stroke="none"/><path d="${fan}" fill="${V}" stroke-width="1.1"/>`;
+  const P=(t,u)=>{const[x,y]=E(t);return[H[0]+(x-H[0])*u,H[1]+(y-H[1])*u]};
+  for(let i=0;i<n;i++){const t=(i+.5)/n,g=(i+1)/n;
+    if(i<n-1){const[a1,b1]=P(g,.08),[a2,b2]=P(g,.97);s+=`<path class="ks" d="M${f(a1)} ${f(b1)}L${f(a2)} ${f(b2)}" stroke-width="1.5" opacity=".7"/>`}
+    s+=tp([P(t,.06),P(t,.5),P(t,.95)],.4,2.6)}
+  for(const u of[.25,.4,.54,.67,.78,.88]){const pts=[];for(let k=0;k<=48;k++)pts.push(P(k/48,u+(R()-.5)*.012));s+=`<path d="${poly(pts)}" stroke-width=".35" opacity=".8"/>`}
+  for(let i=0;i<170;i++){const[x,y]=P(R(),.12+R()*.84);s+=dot(x,y,(.3+R()*.35).toFixed(2))}
+  s+=`<path d="${fan}" fill="${SH}" stroke="none"/><path class="t" d="${blob(78,64,10,3,-.7,.15,8)}" opacity=".45"/>`;
   return s}
 };
 

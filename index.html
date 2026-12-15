@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collected specimens</title>
-<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cluster of egg-shaped sporangia, ammonite, seed head, kelp frond, diatom, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
+<meta name="claude:search" content="A personal portfolio of poems, including Afrikaans verse,, prose, artworks and songs laid out as a vintage natural-history plate. Each piece is a lithograph-style specimen drawing, white on black with honeycomb textures and tapered ink strokes — a medusa, radiolarian, cicada, ammonite, seed head, kelp frond, diatom, sea anemone, mushroom or netted lantern sporangium — on a dark plate framed by aged paper; clicking one opens the entry as its own specimen page. Resembles a Haeckel-style scientific illustration poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -155,7 +155,7 @@ I travelled back in time last night
 And learned an important lesson
 From the big bang:
 It hurts to become`},
-{id:"no-more-alone",kind:"poem",title:"No More Alone",after:"After “Alone” by Edgar Allan Poe",sp:"Ovularia expergiscens",date:"19 September 2026",page:"images/no-more-alone-notebook.jpg",draw:"ova",seed:7,text:`
+{id:"no-more-alone",kind:"poem",title:"No More Alone",after:"After “Alone” by Edgar Allan Poe",sp:"Cicadetta expergiscens",date:"19 September 2026",page:"images/no-more-alone-notebook.jpg",draw:"cicada",seed:7,text:`
 My sorrow softened to awaken
 My silent heart - its bonds now shaken
 And from a whisper, a voice was grown
@@ -444,7 +444,53 @@ ova(){
     t+=`<path d="M${f(cx-rx*.55)} ${f(cy+ry*.8)}${cup.map(([x,y])=>`L${f(x)} ${f(y)}`).join('')}L${f(cx+rx*.2)} ${f(cy+ry+6)}L${f(cx-rx*.2)} ${f(cy+ry+6)}Z" fill="${ST}" stroke-width=".5"/>`;
     return t};
   s+=egg(76,92,17,30)+egg(124,90,17,30)+egg(100,64,20,36)+egg(68,128,15,25)+egg(132,130,15,25);
-  return s}
+  return s},
+
+cicada(){
+  // dorsal view, wings spread, after a naturalist's insect plate
+  let w='';
+  const hw='M106 98C126 98 152 100 164 106C166 112 156 118 138 118C124 118 112 114 106 108Z';
+  w+=`<path d="${hw}" fill="${W}" fill-opacity=".5" stroke-width=".8"/>`;
+  for(const[x,y]of[[160,106],[150,115],[132,117]])w+=tp(bz([107,102],[122,104],[x-14,y-2],[x,y],8),.9,.3);
+  const fw='M104 80C126 64 158 54 188 60C194 66 186 78 172 86C152 94 128 98 108 98Z';
+  w+=`<path d="${fw}" fill="${W}" fill-opacity=".5" stroke-width=".9"/>`;
+  w+=`<path d="${blob(114,88,12,7,-.25,.2,9)}" fill="${V}" stroke-width=".4"/>`;
+  w+=tp(bz([104,80],[130,64],[160,55],[188,60],14),2.2,.8);
+  const vs=[[186,66],[181,74],[176,82],[160,90],[142,95],[124,98]];
+  for(const[x,y]of vs)w+=tp(bz([108,86],[128,80],[x-28,y-6],[x,y],10),1.1,.35);
+  // marginal vein and the apical cells it closes off
+  w+=tp(bz([181,61],[180,72],[168,86],[132,96],14),.6,.4);
+  for(const[x,y]of[[183,70],[174,80],[158,88],[142,93]])w+=tp([[x,y],[x+4,y+2],[x+7,y+4]],.5,.3);
+  w+=tp(bz([150,66],[152,74],[146,84],[136,92],8),.5,.3);
+  w+=stip(40,(x,y)=>x>120&&y<x*.3+40&&y>60,[120,56,70,30]);
+  // compound eye
+  w+=sphere(119,56,5,1.5);
+  let s=`<g transform="translate(100 110) scale(1.12) translate(-100 -110)"><g>${w}</g><g transform="matrix(-1 0 0 1 200 0)">${w}</g>`;
+  // abdomen
+  let ab='';
+  for(let i=7;i>=0;i--){const y=102+i*7,h=18-i*1.65,h2=h-1.65;
+    ab+=`<path d="M${f(100-h)} ${y}Q100 ${y-2} ${f(100+h)} ${y}L${f(100+h2)} ${y+8}Q100 ${y+10} ${f(100-h2)} ${y+8}Z" fill="${V}" stroke-width=".55"/>`;
+    ab+=tp([[100-h*.8,y+6.5],[100,y+7.8],[100+h*.8,y+6.5]],1.2,1.2)}
+  s+=`<path class="k" d="M82 100C82 140 92 162 100 172C108 162 118 140 118 100Z" stroke="none"/>`;
+  s+=`<path d="M94 160Q96 170 100 172Q104 170 106 160Z" fill="${ST}" stroke-width=".5"/>`+ab;
+  s+=`<path d="M84 102C84 140 92 160 100 166C108 160 116 140 116 102Z" fill="${SH}" stroke="none"/>`;
+  // mesonotum with its dark cone-shaped marks and raised cross
+  const ms='M82 78C82 92 90 102 100 106C110 102 118 92 118 78Z';
+  s+=`<path class="k" d="${ms}" stroke="none"/><path d="${ms}" fill="${V}" stroke-width=".9"/>`;
+  for(const k of[-1,1])s+=`<path class="k" d="${blob(100+k*7,86,3,7,k*.25,.2,8)}" opacity=".75" stroke-width=".3"/><path class="k" d="${blob(100+k*13,84,2,5,k*.4,.2,7)}" opacity=".6" stroke="none"/>`;
+  s+=tp([[95,95],[100,99],[105,103]],1.3,.6)+tp([[105,95],[100,99],[95,103]],1.3,.6);
+  s+=`<path d="${ms}" fill="${SH}" stroke="none"/>`;
+  // pronotum
+  const pn=sm([[80,62],[100,60],[120,62],[124,70],[121,78],[100,80],[79,78],[76,70]],true);
+  s+=`<path class="k" d="${pn}" stroke="none"/><path d="${pn}" fill="${V}" stroke-width=".9"/>`;
+  for(const k of[-1,1])s+=tp(bz([100+k*5,63],[100+k*9,68],[100+k*12,72],[100+k*15,77],8),.7,.3)+tp(bz([100+k*12,63],[100+k*16,67],[100+k*19,71],[100+k*21,76],8),.5,.2);
+  s+=tp([[100,61],[100,70],[100,79]],.8,.5);
+  s+=`<path d="${pn}" fill="${SH}" stroke="none"/>`;
+  // head, ocelli and short antennae
+  s+=`<path class="k" d="${sm([[84,54],[100,49],[116,54],[114,60],[100,62],[86,60]],true)}" stroke="none"/><path d="${sm([[84,54],[100,49],[116,54],[114,60],[100,62],[86,60]],true)}" fill="${V}" stroke-width=".8"/>`;
+  for(const[x,y]of[[97,54],[103,54],[100,51.5]])s+=`<circle cx="${x}" cy="${y}" r=".9" fill="${V}" stroke-width=".25"/>`;
+  for(const k of[-1,1])s+=tp([[100+k*9,52],[100+k*12,48],[100+k*15,45]],.7,.1);
+  return s+'</g>'}
 };
 
 const art={};for(const e of E){sd=e.seed||1;art[e.id]=hand((D[e.draw]||D.radi)(e.o||{}))}

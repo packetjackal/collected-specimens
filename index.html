@@ -119,7 +119,7 @@ audio{width:100%;margin:0 0 20px}
 
 <footer>
   <span>Plate I of an ongoing collection</span>
-  <span>Figs. 2, 3, 5, 6 and 11 are originals; the other entries are samples written to fill the plate</span>
+  <span>Figs. 2, 3, 5, 6, 9 and 11 are originals; the other entries are samples written to fill the plate</span>
 </footer>
 </div>
 
@@ -131,7 +131,7 @@ audio{width:100%;margin:0 0 20px}
    Optional: image: "picture.jpg" (shown instead of the drawing, for artworks)
              page:  "scan.jpg"    (a photo of the handwritten original, shown under the text)
              after: "After … by …" (a dedication or source line under the title)
-             audio: "song.mp3"   (adds a player, for songs)
+             audio: "song.mp3"   (adds a player, shown only where the file is present)
    Order = figure number. Figure 5 sits in the centre of the plate. */
 const E=[
 {id:"salt-hours",kind:"poem",title:"Salt Hours",sp:"Medusa salina",date:"Spring 2025",draw:"medusa",seed:11,text:`
@@ -194,24 +194,7 @@ The tomatoes will sulk until July. Let them.
 A weed is only a plant that arrived without an invitation. I was one, once, at a wedding.
 
 Water at dusk. Speak to nothing in particular. This is not gardening advice.`},
-{id:"copper-wire",kind:"song",title:"Copper Wire",sp:"Actinia electrica",date:"Autumn 2025",draw:"anem",seed:15,text:`
-Verse 1
-Your voice comes down the copper wire,
-a hundred miles of rain;
-I hold the phone the way you’d hold
-a bird against the pane.
-
-Chorus
-And oh, the line is singing,
-it hums from me to you,
-a thin bright thread of nothing
-that somehow holds us true.
-
-Verse 2
-The operator’s long since gone,
-the poles lean in the dark,
-but every word I couldn’t say
-still travels like a spark.`},
+{id:"song-for-lian",kind:"song",title:"Song for Lian",after:"For Lian",sp:"Actinia sonans",date:"19 September 2026",note:"Classical instrumental, 2 min 48 s",audio:"audio/song-for-lian.mp3",draw:"anem",seed:15,text:``},
 {id:"under-the-oak",kind:"prose",title:"Under the Oak",sp:"Boletus noctis",date:"Autumn 2025",draw:"mush",seed:31,text:`
 The mushrooms came up overnight, the way rumours do. By morning there were eleven of them in a ring around the old oak, pale as the undersides of plates, and my grandmother said not to touch them, and not to step inside the ring, and not to count them out loud.
 
@@ -502,7 +485,7 @@ const grid=document.getElementById('grid'),idx=document.getElementById('idx'),pv
 grid.innerHTML=E.map((e,i)=>`<a class="fig" href="#${esc(e.id)}" data-k="${e.kind}"><svg viewBox="0 0 200 200" aria-hidden="true">${draw(e.id)}</svg><span class="cap"><b${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</b><i>Fig. ${i+1}. ${esc(e.sp)}</i></span></a>`).join('');
 idx.innerHTML=E.map((e,i)=>`<li><a href="#${esc(e.id)}" data-k="${e.kind}"><span class="n">Fig. ${i+1}</span><span class="t">${esc(e.title)}</span><span class="lead"></span><span class="k">${KIND[e.kind]}</span></a></li>`).join('');
 
-const body=e=>e.text.trim().split(/\n\s*\n/).map(st=>{const ls=st.split('\n');let lab='';if(/^(verse|chorus|bridge|refrain|intro|outro|pre-chorus)\b/i.test(ls[0]))lab=`<span class="lbl">${esc(ls.shift())}</span>`;return`<p>${lab}${ls.map(esc).join(e.kind=='prose'||e.kind=='art'?' ':'<br>')}</p>`}).join('');
+const body=e=>!e.text.trim()?'':e.text.trim().split(/\n\s*\n/).map(st=>{const ls=st.split('\n');let lab='';if(/^(verse|chorus|bridge|refrain|intro|outro|pre-chorus)\b/i.test(ls[0]))lab=`<span class="lbl">${esc(ls.shift())}</span>`;return`<p>${lab}${ls.map(esc).join(e.kind=='prose'||e.kind=='art'?' ':'<br>')}</p>`}).join('');
 
 let cur=-1;
 function show(i){
@@ -511,17 +494,17 @@ function show(i){
   <div class="page">
     <figure class="spec">${e.image?`<img src="${esc(e.image)}" alt="${esc(e.title)}">`:`<svg viewBox="0 0 200 200" role="img" aria-label="Engraved drawing of ${esc(e.sp)}">${draw(e.id)}</svg>`}
       <figcaption>Plate I, fig. ${i+1}. ${esc(e.sp)}</figcaption>
-      <dl class="notes"><dt>Kind</dt><dd>${KIND[e.kind]}</dd>${e.date?`<dt>Collected</dt><dd>${esc(e.date)}</dd>`:''}${e.note?`<dt>Medium</dt><dd>${esc(e.note)}</dd>`:''}</dl>
+      <dl class="notes"><dt>Kind</dt><dd>${KIND[e.kind]}</dd>${e.date?`<dt>Collected</dt><dd>${esc(e.date)}</dd>`:''}${e.note?`<dt>${e.kind=='song'?'Form':'Medium'}</dt><dd>${esc(e.note)}</dd>`:''}</dl>
     </figure>
     <div class="txt"><p class="kind">Fig. ${i+1} — ${KIND[e.kind]}</p><h1 id="et" tabindex="-1"${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</h1>${e.after?`<p class="after">${esc(e.after)}</p>`:''}
-      ${e.audio?`<audio controls preload="none" src="${esc(e.audio)}"></audio>`:''}
+      ${e.audio?`<audio controls preload="metadata" hidden src="${esc(e.audio)}"></audio>`:''}
       <div class="body ${e.kind}"${e.lang?` lang="${esc(e.lang)}"`:''}>${body(e)}</div>${e.page?`<figure class="orig"><img src="${esc(e.page)}" alt="The handwritten notebook page of ${esc(e.title)}" loading="lazy"><figcaption>The original notebook page</figcaption></figure>`:''}</div>
   </div>
   <nav class="pager" aria-label="Neighbouring figures"><a href="#${esc(p.id)}">← ${esc(p.title)}</a><a href="#${esc(n.id)}">${esc(n.title)} →</a></nav>`;
 }
 function route(){
   const i=E.findIndex(e=>e.id==location.hash.slice(1));
-  if(i>=0){show(i);pv.hidden=filt.hidden=true;ent.hidden=false;scrollTo(0,0);document.getElementById('et').focus({preventScroll:true})}
+  if(i>=0){show(i);{const au=ent.querySelector('audio');if(au)au.addEventListener('loadedmetadata',()=>{au.hidden=false})}pv.hidden=filt.hidden=true;ent.hidden=false;scrollTo(0,0);document.getElementById('et').focus({preventScroll:true})}
   else{const was=cur;ent.hidden=true;pv.hidden=filt.hidden=false;if(was>=0){const a=grid.children[was];a.focus({preventScroll:true});a.scrollIntoView({block:'center'})}}
   cur=i;
 }

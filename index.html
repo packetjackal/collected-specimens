@@ -76,6 +76,7 @@ footer{margin-top:clamp(28px,5vw,56px);padding-top:14px;border-top:1px solid var
 .kind{margin:0;font:italic 18px "IM Fell English",Georgia,serif;color:var(--rule)}
 .txt h1{font-size:clamp(32px,5vw,48px);margin:.15em 0 .6em}
 .txt h1:focus{outline:none}
+.after{margin:-.4em 0 1.2em;font:italic 17px "IM Fell English",Georgia,serif;color:var(--mute)}
 .body{max-width:62ch;font-size:18px}
 .body p{margin:0 0 1.15em}
 .poem p,.song p{line-height:1.55}
@@ -118,7 +119,7 @@ audio{width:100%;margin:0 0 20px}
 
 <footer>
   <span>Plate I of an ongoing collection</span>
-  <span>Figs. 2, 5, 6 and 11 are originals; the other entries are samples written to fill the plate</span>
+  <span>Figs. 2, 3, 5, 6 and 11 are originals; the other entries are samples written to fill the plate</span>
 </footer>
 </div>
 
@@ -129,6 +130,7 @@ audio{width:100%;margin:0 0 20px}
    draw: medusa | radi | moth | ammo | seed | frond | diatom | anem   (the specimen drawn for it)
    Optional: image: "picture.jpg" (shown instead of the drawing, for artworks)
              page:  "scan.jpg"    (a photo of the handwritten original, shown under the text)
+             after: "After … by …" (a dedication or source line under the title)
              audio: "song.mp3"   (adds a player, for songs)
    Order = figure number. Figure 5 sits in the centre of the plate. */
 const E=[
@@ -153,22 +155,11 @@ I travelled back in time last night
 And learned an important lesson
 From the big bang:
 It hurts to become`},
-{id:"moth-psalm",kind:"poem",title:"Moth Psalm",sp:"Ovularia psalmodica",date:"Summer 2025",draw:"ova",seed:7,text:`
-Not to the flame, Lord,
-but to the porch light,
-the small electric one
-that someone left on
-for someone coming home.
-
-Let me be that kind of faithful:
-dusty, a little foolish,
-circling what is warm
-and does not know my name,
-
-and when the door opens
-let me be let in
-with the late cold
-and the smell of rain.`},
+{id:"no-more-alone",kind:"poem",title:"No More Alone",after:"After “Alone” by Edgar Allan Poe",sp:"Ovularia expergiscens",date:"19 September 2026",page:"images/no-more-alone-notebook.jpg",draw:"ova",seed:7,text:`
+My sorrow softened to awaken
+My silent heart - its bonds now shaken
+From a whisper a, voice was grown
+And all i loved, no more alone`},
 {id:"cartographers-daughter",kind:"prose",title:"The Cartographer’s Daughter",sp:"Ammonites memoriae",date:"Autumn 2024",draw:"ammo",seed:5,text:`
 My father drew maps of places he had never been. He said it was the only honest way to do it: a man who has walked a coastline will lie about it, smoothing the bays he loved and forgetting the ones that frightened him.
 
@@ -476,7 +467,7 @@ function show(i){
       <figcaption>Plate I, fig. ${i+1}. ${esc(e.sp)}</figcaption>
       <dl class="notes"><dt>Kind</dt><dd>${KIND[e.kind]}</dd>${e.date?`<dt>Collected</dt><dd>${esc(e.date)}</dd>`:''}${e.note?`<dt>Medium</dt><dd>${esc(e.note)}</dd>`:''}</dl>
     </figure>
-    <div class="txt"><p class="kind">Fig. ${i+1} — ${KIND[e.kind]}</p><h1 id="et" tabindex="-1"${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</h1>
+    <div class="txt"><p class="kind">Fig. ${i+1} — ${KIND[e.kind]}</p><h1 id="et" tabindex="-1"${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</h1>${e.after?`<p class="after">${esc(e.after)}</p>`:''}
       ${e.audio?`<audio controls preload="none" src="${esc(e.audio)}"></audio>`:''}
       <div class="body ${e.kind}"${e.lang?` lang="${esc(e.lang)}"`:''}>${body(e)}</div>${e.page?`<figure class="orig"><img src="${esc(e.page)}" alt="The handwritten notebook page of ${esc(e.title)}" loading="lazy"><figcaption>The original notebook page</figcaption></figure>`:''}</div>
   </div>

@@ -82,6 +82,8 @@ footer{margin-top:clamp(28px,5vw,56px);padding-top:14px;border-top:1px solid var
 .prose p,.art p{text-indent:1.4em}.prose p:first-child,.art p:first-child{text-indent:0}
 .lbl{display:block;font:italic 15px "IM Fell English",Georgia,serif;color:var(--rule)}
 audio{width:100%;margin:0 0 20px}
+.orig{margin:28px 0 0;max-width:360px}.orig img{width:100%;display:block;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:0 2px 10px #0002;transform:rotate(-1.2deg)}
+.orig figcaption{font:italic 15px "IM Fell English",Georgia,serif;color:var(--mute);margin-top:10px}
 .pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:20px}
 .pager a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:italic 17px "IM Fell English",Georgia,serif}
 .pager a:hover{color:var(--rule)}
@@ -126,6 +128,7 @@ audio{width:100%;margin:0 0 20px}
    kind: poem | prose | art | song
    draw: medusa | radi | moth | ammo | seed | frond | diatom | anem   (the specimen drawn for it)
    Optional: image: "picture.jpg" (shown instead of the drawing, for artworks)
+             page:  "scan.jpg"    (a photo of the handwritten original, shown under the text)
              audio: "song.mp3"   (adds a player, for songs)
    Order = figure number. Figure 5 sits in the centre of the plate. */
 const E=[
@@ -144,7 +147,7 @@ by how long a light
 can hold its shape in water
 before it becomes
 the water.`},
-{id:"time-travel",kind:"poem",title:"Time-Travel",sp:"Radiolaria primordialis",date:"c. 2015",draw:"radi",o:{n:12},seed:3,text:`
+{id:"time-travel",kind:"poem",title:"Time-Travel",sp:"Radiolaria primordialis",date:"c. 2015",page:"images/time-travel-notebook.jpg",draw:"radi",o:{n:12},seed:3,text:`
 I travelled back in time last night
 13.8 billion years
 And learned an important lesson
@@ -466,7 +469,7 @@ function show(i){
     </figure>
     <div class="txt"><p class="kind">Fig. ${i+1} — ${KIND[e.kind]}</p><h1 id="et" tabindex="-1"${e.lang?` lang="${esc(e.lang)}"`:''}>${esc(e.title)}</h1>
       ${e.audio?`<audio controls preload="none" src="${esc(e.audio)}"></audio>`:''}
-      <div class="body ${e.kind}"${e.lang?` lang="${esc(e.lang)}"`:''}>${body(e)}</div></div>
+      <div class="body ${e.kind}"${e.lang?` lang="${esc(e.lang)}"`:''}>${body(e)}</div>${e.page?`<figure class="orig"><img src="${esc(e.page)}" alt="The handwritten notebook page of ${esc(e.title)}" loading="lazy"><figcaption>The original notebook page</figcaption></figure>`:''}</div>
   </div>
   <nav class="pager" aria-label="Neighbouring figures"><a href="#${esc(p.id)}">← ${esc(p.title)}</a><a href="#${esc(n.id)}">${esc(n.title)} →</a></nav>`;
 }
